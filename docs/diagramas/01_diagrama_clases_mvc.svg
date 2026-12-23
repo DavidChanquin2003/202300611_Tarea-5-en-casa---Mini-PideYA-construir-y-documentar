@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <!-- Open arrowhead for dependency -->
+    <marker id="dep-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- Hollow triangle for realization -->
+    <marker id="realize-arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+    </marker>
+    <!-- Filled diamond for composition -->
+    <marker id="comp-diamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 Z" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+    </marker>
+    <!-- Solid association arrow -->
+    <marker id="assoc-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Clean white background -->
+  <rect width="1440" height="940" fill="#ffffff"/>
+
+  <!-- Subtle package / layer frames (dashed light gray, pure white interior) -->
+  <!-- Presentation -->
+  <rect x="20" y="18" width="1400" height="332" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="32" y="8" width="445" height="20" fill="#ffffff"/>
+  <text x="38" y="22" fill="#334155" font-size="11.5" font-weight="700" letter-spacing="0.5">PRESENTACIÓN · PideYa.Web (Vistas · Controladores · ViewModels)</text>
+
+  <!-- Application -->
+  <rect x="20" y="378" width="1400" height="236" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="32" y="368" width="445" height="20" fill="#ffffff"/>
+  <text x="38" y="382" fill="#334155" font-size="11.5" font-weight="700" letter-spacing="0.5">APLICACIÓN · PideYa.Application (Interfaces y servicios de aplicación)</text>
+
+  <!-- Domain -->
+  <rect x="20" y="642" width="845" height="278" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="32" y="632" width="380" height="20" fill="#ffffff"/>
+  <text x="38" y="646" fill="#334155" font-size="11.5" font-weight="700" letter-spacing="0.5">DOMINIO · PideYa.Domain (Entidades puras C# y reglas)</text>
+
+  <!-- Infrastructure -->
+  <rect x="880" y="642" width="540" height="278" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="892" y="632" width="420" height="20" fill="#ffffff"/>
+  <text x="898" y="646" fill="#334155" font-size="11.5" font-weight="700" letter-spacing="0.5">INFRAESTRUCTURA · PideYa.Infrastructure (EF Core 10 · SQLite)</text>
+
+  <!-- ==================== PRESENTATION CLASSES ==================== -->
+
+  <!-- View: Menu/Index.cshtml -->
+  <rect x="38" y="44" width="235" height="68" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="38" y="44" width="235" height="34" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="155" y="58" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«view»</text>
+  <text x="155" y="72" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Menu/Index.cshtml</text>
+  <text x="48" y="98" fill="#1f2937" font-size="11">@model List&lt;ProductoItemVm&gt;</text>
+
+  <!-- View: Pedidos/Crear.cshtml -->
+  <rect x="38" y="128" width="235" height="58" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="38" y="128" width="235" height="32" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="155" y="141" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«view»</text>
+  <text x="155" y="155" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Pedidos/Crear.cshtml</text>
+  <text x="48" y="176" fill="#1f2937" font-size="11">@model CrearPedidoVm (form POST)</text>
+
+  <!-- View: Pedidos/Detalle.cshtml -->
+  <rect x="38" y="196" width="235" height="58" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="38" y="196" width="235" height="32" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="155" y="209" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«view»</text>
+  <text x="155" y="223" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Pedidos/Detalle.cshtml</text>
+  <text x="48" y="244" fill="#1f2937" font-size="11">@model DetallePedidoVm (PRG)</text>
+
+  <!-- View: Pedidos/MisPedidos.cshtml -->
+  <rect x="38" y="264" width="235" height="58" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="38" y="264" width="235" height="32" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="155" y="277" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«view»</text>
+  <text x="155" y="291" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">Pedidos/MisPedidos.cshtml</text>
+  <text x="48" y="312" fill="#1f2937" font-size="11">@model List&lt;MisPedidosItemVm&gt;</text>
+
+  <!-- Controller: MenuController -->
+  <rect x="380" y="44" width="295" height="82" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <rect x="380" y="44" width="295" height="34" fill="#f1f5f9" stroke="#111827" stroke-width="1.6"/>
+  <text x="527" y="58" text-anchor="middle" fill="#334155" font-size="10.5" font-style="italic">«controller»</text>
+  <text x="527" y="72" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">MenuController</text>
+  <text x="392" y="98" fill="#111827" font-size="11.2">+ Index(): Task&lt;IActionResult&gt;</text>
+  <text x="392" y="116" fill="#111827" font-size="11.2">+ Detalle(id: int): Task&lt;IActionResult&gt;</text>
+
+  <!-- Controller: PedidosController -->
+  <rect x="380" y="144" width="295" height="178" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <rect x="380" y="144" width="295" height="36" fill="#e2e8f0" stroke="#111827" stroke-width="1.8"/>
+  <text x="527" y="158" text-anchor="middle" fill="#334155" font-size="10.5" font-style="italic">«controller» [Authorize]</text>
+  <text x="527" y="174" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">PedidosController</text>
+  <text x="392" y="200" fill="#111827" font-size="11.2">+ MisPedidos(): Task&lt;IActionResult&gt;</text>
+  <text x="392" y="218" fill="#111827" font-size="11.2">+ Crear(productoId: int?): Task&lt;IActionResult&gt;</text>
+  <text x="392" y="236" fill="#111827" font-size="11.2">+ Crear(vm: CrearPedidoVm): Task&lt;IActionResult&gt;</text>
+  <text x="392" y="254" fill="#111827" font-size="11.2">+ Detalle(id: int): Task&lt;IActionResult&gt;</text>
+  <text x="392" y="272" fill="#111827" font-size="11.2">+ AgregarLinea(vm: AgregarLineaVm)</text>
+  <line x1="380" y1="286" x2="675" y2="286" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="392" y="308" fill="#475569" font-size="10.5" font-style="italic">Coordina HU-01 y HU-05 · ModelState · PRG</text>
+
+  <!-- VM: ProductoItemVm -->
+  <rect x="780" y="44" width="285" height="82" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="780" y="44" width="285" height="34" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="922" y="58" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«viewmodel»</text>
+  <text x="922" y="72" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">ProductoItemVm</text>
+  <text x="792" y="96" fill="#1f2937" font-size="11">+ Id: int · Nombre: string</text>
+  <text x="792" y="114" fill="#1f2937" font-size="11">+ Precio: decimal</text>
+
+  <!-- CuentaController (Auth) -->
+  <rect x="1100" y="44" width="300" height="82" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+  <rect x="1100" y="44" width="300" height="34" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
+  <text x="1250" y="58" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«controller» (Cookie Auth)</text>
+  <text x="1250" y="72" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">CuentaController + IngresarVm</text>
+  <text x="1112" y="96" fill="#1f2937" font-size="11">+ Ingresar(vm: IngresarVm) → ClaimTypes.Name</text>
+  <text x="1112" y="114" fill="#1f2937" font-size="11">+ Salir() · Provee User.Identity.Name (Carné)</text>
+
+  <!-- VM: CrearPedidoVm / AgregarLineaVm / DetallePedidoVm -->
+  <rect x="780" y="144" width="285" height="164" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="780" y="144" width="285" height="34" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="922" y="158" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«viewmodel» (entrada · anti-overposting)</text>
+  <text x="922" y="172" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">CrearPedidoVm / AgregarLineaVm</text>
+  <text x="792" y="196" fill="#1f2937" font-size="11">+ ProductoId: int [Required, Range(1..)]</text>
+  <text x="792" y="214" fill="#1f2937" font-size="11">+ Cantidad: int [Range(1, 10)]</text>
+  <text x="792" y="232" fill="#475569" font-size="11">+ PedidoId: int (solo AgregarLineaVm)</text>
+  <line x1="780" y1="244" x2="1065" y2="244" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="792" y="262" fill="#111827" font-size="11" font-weight="700">DetallePedidoVm</text>
+  <text x="792" y="279" fill="#1f2937" font-size="10.6">+ PedidoId, Carne, Estado, Total, PuedeRecoger</text>
+  <text x="792" y="296" fill="#1f2937" font-size="10.6">+ PuedeAgregarLineas, Lineas&lt;DetalleLineaVm&gt;</text>
+
+  <!-- VM: MisPedidosItemVm -->
+  <rect x="1100" y="144" width="300" height="164" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="1100" y="144" width="300" height="34" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="1250" y="158" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«viewmodel» (HU-05)</text>
+  <text x="1250" y="172" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">MisPedidosItemVm</text>
+  <text x="1112" y="196" fill="#1f2937" font-size="11.2">+ PedidoId: int</text>
+  <text x="1112" y="214" fill="#1f2937" font-size="11.2">+ Fecha: DateTime</text>
+  <text x="1112" y="232" fill="#1f2937" font-size="11.2">+ Estado: string</text>
+  <text x="1112" y="250" fill="#1f2937" font-size="11.2">+ Total: decimal</text>
+  <text x="1112" y="268" fill="#1f2937" font-size="11.2">+ PuedeRecoger: bool</text>
+  <text x="1112" y="286" fill="#1f2937" font-size="11.2">+ CantidadArticulos: int</text>
+
+  <!-- ==================== APPLICATION CLASSES ==================== -->
+
+  <!-- Interface: IMenuService -->
+  <rect x="38" y="408" width="275" height="82" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="38" y="408" width="275" height="34" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="175" y="422" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«interface»</text>
+  <text x="175" y="436" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">IMenuService</text>
+  <text x="50" y="460" fill="#1f2937" font-size="11">+ ActivosAsync(): Task&lt;List&lt;Producto&gt;&gt;</text>
+  <text x="50" y="478" fill="#1f2937" font-size="11">+ BuscarAsync(id: int): Task&lt;Producto?&gt;</text>
+
+  <!-- Service: MenuService -->
+  <rect x="38" y="528" width="275" height="66" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <rect x="38" y="528" width="275" height="32" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="175" y="541" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«service»</text>
+  <text x="175" y="555" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">MenuService</text>
+  <text x="50" y="580" fill="#1f2937" font-size="11">+ ActivosAsync() · + BuscarAsync(id)</text>
+
+  <!-- Interface: IPedidoService -->
+  <rect x="355" y="408" width="320" height="114" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <rect x="355" y="408" width="320" height="34" fill="#f1f5f9" stroke="#111827" stroke-width="1.5"/>
+  <text x="515" y="422" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«interface»</text>
+  <text x="515" y="436" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">IPedidoService</text>
+  <text x="367" y="460" fill="#1f2937" font-size="10.8">+ CrearAsync(carne, prodId, cant): Task&lt;int&gt;</text>
+  <text x="367" y="477" fill="#1f2937" font-size="10.8">+ AgregarLineaAsync(pedId, carne, prodId, cant)</text>
+  <text x="367" y="494" fill="#1f2937" font-size="10.8">+ BuscarAsync(id: int): Task&lt;Pedido?&gt;</text>
+  <text x="367" y="511" fill="#1f2937" font-size="10.8">+ DelDiaAsync(carne: string): Task&lt;List&lt;Pedido&gt;&gt;</text>
+
+  <!-- Service: PedidoService -->
+  <rect x="735" y="408" width="265" height="114" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="735" y="408" width="265" height="34" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="867" y="422" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«service»</text>
+  <text x="867" y="436" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">PedidoService</text>
+  <text x="747" y="460" fill="#1f2937" font-size="10.8">+ CrearAsync(carne, prodId, cant)</text>
+  <text x="747" y="477" fill="#1f2937" font-size="10.8">+ AgregarLineaAsync(...)</text>
+  <text x="747" y="494" fill="#1f2937" font-size="10.8">+ BuscarAsync(id) · + DelDiaAsync(carne)</text>
+  <text x="747" y="511" fill="#64748b" font-size="10.3" font-style="italic">Orquesta entidades y repositorios</text>
+
+  <!-- Interface: IPedidoRepository -->
+  <rect x="1095" y="408" width="305" height="90" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="1095" y="408" width="305" height="32" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="1247" y="421" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«interface»</text>
+  <text x="1247" y="435" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">IPedidoRepository</text>
+  <text x="1107" y="457" fill="#1f2937" font-size="10.8">+ BuscarAsync(id) · + AgregarAsync(pedido)</text>
+  <text x="1107" y="473" fill="#1f2937" font-size="10.8">+ DelDiaPorCarneAsync(carne, fecha)</text>
+  <text x="1107" y="489" fill="#1f2937" font-size="10.8">+ GuardarAsync(pedido)</text>
+
+  <!-- Interface: IProductoRepository -->
+  <rect x="1095" y="518" width="305" height="76" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="1095" y="518" width="305" height="32" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="1247" y="531" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«interface»</text>
+  <text x="1247" y="545" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">IProductoRepository</text>
+  <text x="1107" y="567" fill="#1f2937" font-size="10.8">+ ActivosAsync(): Task&lt;List&lt;Producto&gt;&gt;</text>
+  <text x="1107" y="584" fill="#1f2937" font-size="10.8">+ BuscarAsync(id: int): Task&lt;Producto?&gt;</text>
+
+  <!-- ==================== DOMAIN CLASSES ==================== -->
+
+  <!-- Entity: Pedido -->
+  <rect x="38" y="674" width="275" height="226" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <rect x="38" y="674" width="275" height="36" fill="#e2e8f0" stroke="#111827" stroke-width="1.8"/>
+  <text x="175" y="689" text-anchor="middle" fill="#334155" font-size="10.5" font-style="italic">«entity»</text>
+  <text x="175" y="704" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">Pedido</text>
+  <text x="50" y="728" fill="#1f2937" font-size="11">+ Id: int · + Carne: string</text>
+  <text x="50" y="746" fill="#1f2937" font-size="11">+ Fecha: DateTime</text>
+  <text x="50" y="764" fill="#1f2937" font-size="11">+ Estado: EstadoPedido { private set }</text>
+  <text x="50" y="782" fill="#1f2937" font-size="11">+ Lineas: List&lt;LineaPedido&gt;</text>
+  <line x1="38" y1="794" x2="313" y2="794" stroke="#334155" stroke-width="1.2"/>
+  <text x="50" y="814" fill="#111827" font-size="11" font-weight="600">+ Total(): decimal</text>
+  <text x="50" y="832" fill="#111827" font-size="11" font-weight="600">+ AgregarLinea(prod, cant): void</text>
+  <text x="50" y="850" fill="#1f2937" font-size="11">+ MarcarPagado(): void</text>
+  <text x="50" y="868" fill="#1f2937" font-size="11">+ MarcarListo(): void</text>
+  <text x="50" y="889" fill="#475569" font-size="10" font-style="italic">Reglas: activo, cant 1..10, solo pagado→listo</text>
+
+  <!-- Entity: LineaPedido -->
+  <rect x="375" y="674" width="225" height="164" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="375" y="674" width="225" height="36" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="487" y="689" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«entity»</text>
+  <text x="487" y="704" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">LineaPedido</text>
+  <text x="387" y="728" fill="#1f2937" font-size="11">+ Id: int · PedidoId: int</text>
+  <text x="387" y="746" fill="#1f2937" font-size="11">+ ProductoId: int</text>
+  <text x="387" y="764" fill="#1f2937" font-size="11">+ Cantidad: int</text>
+  <text x="387" y="782" fill="#1f2937" font-size="11">+ PrecioUnitario: decimal</text>
+  <line x1="375" y1="794" x2="600" y2="794" stroke="#334155" stroke-width="1.2"/>
+  <text x="387" y="820" fill="#111827" font-size="11" font-weight="600">+ Subtotal(): decimal</text>
+
+  <!-- Enum: EstadoPedido -->
+  <rect x="375" y="854" width="225" height="46" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="487" y="872" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«enum» EstadoPedido</text>
+  <text x="487" y="890" text-anchor="middle" fill="#111827" font-size="10.8">Pendiente | Pagado | Listo | Entregado</text>
+
+  <!-- Entity: Producto -->
+  <rect x="655" y="674" width="192" height="164" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="655" y="674" width="192" height="36" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="751" y="689" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«entity»</text>
+  <text x="751" y="704" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Producto</text>
+  <text x="667" y="734" fill="#1f2937" font-size="11.2">+ Id: int</text>
+  <text x="667" y="758" fill="#1f2937" font-size="11.2">+ Nombre: string</text>
+  <text x="667" y="782" fill="#1f2937" font-size="11.2">+ Precio: decimal</text>
+  <text x="667" y="806" fill="#1f2937" font-size="11.2">+ Activo: bool</text>
+
+  <!-- Legend -->
+  <rect x="655" y="854" width="192" height="46" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="665" y="872" fill="#334155" font-size="10" font-weight="700">Notación UML 2.5:</text>
+  <text x="665" y="889" fill="#475569" font-size="9.5">- - &gt; dep. · - -▷ realiza · ◆— comp.</text>
+
+  <!-- ==================== INFRASTRUCTURE CLASSES ==================== -->
+
+  <!-- Repository: PedidoRepositoryEf -->
+  <rect x="900" y="674" width="235" height="96" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="900" y="674" width="235" height="34" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="1017" y="688" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«repository»</text>
+  <text x="1017" y="702" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">PedidoRepositoryEf</text>
+  <text x="912" y="726" fill="#1f2937" font-size="10.8">+ BuscarAsync(id) · + AgregarAsync(p)</text>
+  <text x="912" y="743" fill="#1f2937" font-size="10.8">+ DelDiaPorCarneAsync(carne, f)</text>
+  <text x="912" y="759" fill="#1f2937" font-size="10.8">+ GuardarAsync(p)</text>
+
+  <!-- Repository: ProductoRepositoryEf -->
+  <rect x="1165" y="674" width="235" height="96" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <rect x="1165" y="674" width="235" height="34" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="1282" y="688" text-anchor="middle" fill="#475569" font-size="10.5" font-style="italic">«repository»</text>
+  <text x="1282" y="702" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">ProductoRepositoryEf</text>
+  <text x="1177" y="732" fill="#1f2937" font-size="11">+ ActivosAsync()</text>
+  <text x="1177" y="752" fill="#1f2937" font-size="11">+ BuscarAsync(id)</text>
+
+  <!-- DbContext: PideYaDb -->
+  <rect x="955" y="802" width="380" height="98" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <rect x="955" y="802" width="380" height="34" fill="#e2e8f0" stroke="#111827" stroke-width="1.6"/>
+  <text x="1145" y="816" text-anchor="middle" fill="#334155" font-size="10.5" font-style="italic">«dbcontext» EF Core 10 · Fluent API</text>
+  <text x="1145" y="830" text-anchor="middle" fill="#111827" font-size="12.5" font-weight="700">PideYaDb : DbContext</text>
+  <text x="968" y="855" fill="#1f2937" font-size="11">+ Pedidos · + Productos · + LineasPedido (DbSet)</text>
+  <text x="968" y="873" fill="#1f2937" font-size="11"># OnModelCreating(ModelBuilder) · PideYaSeed</text>
+  <text x="968" y="891" fill="#475569" font-size="10.2" font-style="italic">HasPrecision(10,2) · HasConversion&lt;string&gt;() · Cascade</text>
+
+  <!-- ==================== RELATIONSHIPS (MONOCHROME, ZERO OVERLAP) ==================== -->
+
+  <!-- MenuController -> Menu/Index.cshtml -->
+  <line x1="380" y1="78" x2="277" y2="78" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <text x="328" y="70" text-anchor="middle" fill="#334155" font-size="10.2">«render»</text>
+
+  <!-- PedidosController -> Views -->
+  <path d="M 380 176 L 326 176 L 326 157 L 277 157" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <path d="M 380 225 L 277 225" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <path d="M 380 274 L 326 274 L 326 293 L 277 293" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <rect x="302" y="210" width="52" height="14" fill="#ffffff"/>
+  <text x="328" y="220" text-anchor="middle" fill="#334155" font-size="10">«render»</text>
+
+  <!-- MenuController -> ProductoItemVm -->
+  <line x1="675" y1="78" x2="776" y2="78" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <text x="725" y="70" text-anchor="middle" fill="#334155" font-size="10.2">«create»</text>
+
+  <!-- PedidosController -> CrearPedidoVm / DetallePedidoVm -->
+  <line x1="675" y1="220" x2="776" y2="220" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <text x="725" y="212" text-anchor="middle" fill="#334155" font-size="10.2">«create»</text>
+
+  <!-- PedidosController -> MisPedidosItemVm -->
+  <path d="M 675 300 L 725 300 L 725 334 L 1250 334 L 1250 312" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <rect x="975" y="325" width="96" height="15" fill="#ffffff"/>
+  <text x="1023" y="336" text-anchor="middle" fill="#334155" font-size="10">«create» (HU-05)</text>
+
+  <!-- MenuController -> IMenuService -->
+  <path d="M 405 126 L 405 135 L 346 135 L 346 436 L 317 436" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+
+  <!-- PedidosController -> IMenuService -->
+  <path d="M 455 322 L 455 358 L 245 358 L 245 404" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <rect x="327" y="349" width="38" height="15" fill="#ffffff"/>
+  <text x="346" y="360" text-anchor="middle" fill="#334155" font-size="10">«use»</text>
+
+  <!-- PedidosController -> IPedidoService -->
+  <line x1="515" y1="322" x2="515" y2="404" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <rect x="522" y="356" width="38" height="15" fill="#ffffff"/>
+  <text x="541" y="367" text-anchor="middle" fill="#334155" font-size="10">«use»</text>
+
+  <!-- MenuService realizes IMenuService -->
+  <line x1="175" y1="528" x2="175" y2="494" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#realize-arrow)"/>
+  <text x="204" y="514" fill="#475569" font-size="9.8">realiza</text>
+
+  <!-- PedidoService realizes IPedidoService -->
+  <line x1="735" y1="465" x2="679" y2="465" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#realize-arrow)"/>
+  <text x="706" y="457" text-anchor="middle" fill="#475569" font-size="9.8">realiza</text>
+
+  <!-- PedidoService -> IPedidoRepository -->
+  <line x1="1000" y1="444" x2="1091" y2="444" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <text x="1046" y="436" text-anchor="middle" fill="#334155" font-size="10">«use»</text>
+
+  <!-- PedidoService -> IProductoRepository -->
+  <path d="M 1000 488 L 1022 488 L 1022 548 L 1091 548" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+
+  <!-- MenuService -> IProductoRepository -->
+  <path d="M 313 576 L 1091 576" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <rect x="495" y="562" width="142" height="14" fill="#ffffff"/>
+  <text x="566" y="572" text-anchor="middle" fill="#334155" font-size="10">«use» IProductoRepository</text>
+
+  <!-- PedidoRepositoryEf realizes IPedidoRepository -->
+  <path d="M 1017 674 L 1017 624 L 1058 624 L 1058 476 L 1091 476" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realize-arrow)"/>
+
+  <!-- ProductoRepositoryEf realizes IProductoRepository -->
+  <line x1="1282" y1="674" x2="1282" y2="598" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realize-arrow)"/>
+
+  <!-- Repositories -> PideYaDb -->
+  <line x1="1040" y1="770" x2="1040" y2="798" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#dep-arrow)"/>
+  <line x1="1250" y1="770" x2="1250" y2="798" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#dep-arrow)"/>
+  <text x="1145" y="790" text-anchor="middle" fill="#334155" font-size="10">«use»</text>
+
+  <!-- IPedidoService -> Pedido -->
+  <path d="M 380 522 L 380 624 L 175 624 L 175 670" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#dep-arrow)"/>
+  <rect x="234" y="616" width="84" height="15" fill="#ffffff"/>
+  <text x="276" y="627" text-anchor="middle" fill="#334155" font-size="10">«use» dominio</text>
+
+  <!-- Pedido ◆--> 1..* LineaPedido (Composition) -->
+  <line x1="315" y1="748" x2="371" y2="748" stroke="#111827" stroke-width="1.8" marker-start="url(#comp-diamond)"/>
+  <text x="357" y="739" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">1..*</text>
+
+  <!-- LineaPedido --> 1 Producto -->
+  <line x1="600" y1="748" x2="651" y2="748" stroke="#111827" stroke-width="1.6" marker-end="url(#assoc-arrow)"/>
+  <text x="638" y="739" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">1</text>
+
+  <!-- Pedido -> EstadoPedido -->
+  <path d="M 313 876 L 371 876" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#dep-arrow)"/>
+</svg>

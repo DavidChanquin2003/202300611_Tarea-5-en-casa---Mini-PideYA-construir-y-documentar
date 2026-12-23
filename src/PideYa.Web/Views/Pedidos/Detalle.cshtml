@@ -1,0 +1,95 @@
+@model DetallePedidoVm
+@{
+    ViewData["Title"] = $"Pedido #{Model.PedidoId}";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Pedido #@Model.PedidoId</h1>
+        <p class="text-muted mb-0">
+            Carné @Model.Carne · @Model.Fecha.ToString("dd/MM/yyyy HH:mm")
+        </p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge fs-6 @(Model.PuedeRecoger ? "bg-success" : "bg-secondary")">@Model.Estado</span>
+        <a asp-action="MisPedidos" class="btn btn-outline-secondary btn-sm">Volver a mis pedidos</a>
+    </div>
+</div>
+
+@if (Model.PuedeRecoger)
+{
+    <div class="alert alert-success fw-semibold">
+        ¡Pasa a recoger! Tu pedido ya está listo en cafetería.
+    </div>
+}
+
+<div class="card shadow-sm border-0 pideya-card mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Producto</th>
+                        <th class="text-center">Cantidad</th>
+                        <th class="text-end">Precio unitario</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var linea in Model.Lineas)
+                    {
+                        <tr>
+                            <td>@linea.ProductoNombre</td>
+                            <td class="text-center">@linea.Cantidad</td>
+                            <td class="text-end">@linea.PrecioUnitario.ToString("C")</td>
+                            <td class="text-end fw-semibold">@linea.Subtotal.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <th colspan="3" class="text-end">Total</th>
+                        <th class="text-end fs-5 text-pideya">@Model.Total.ToString("C")</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+@if (Model.PuedeAgregarLineas)
+{
+    <div class="card shadow-sm border-0 pideya-card">
+        <div class="card-body p-4">
+            <h2 class="h5 mb-3">Agregar otro producto a este pedido</h2>
+
+            <form asp-action="AgregarLinea" method="post">
+                <input type="hidden" name="PedidoId" value="@Model.PedidoId" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="row g-3 align-items-start">
+                    <div class="col-md-6">
+                        <label for="ProductoId" class="form-label fw-semibold">Producto</label>
+                        <select id="ProductoId" name="ProductoId" asp-items="ViewBag.Productos" class="form-select">
+                            <option value="0">-- Selecciona un producto --</option>
+                        </select>
+                        @Html.ValidationMessage("ProductoId", "", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-md-3">
+                        <label for="Cantidad" class="form-label fw-semibold">Cantidad</label>
+                        <input id="Cantidad" name="Cantidad" value="@Model.NuevaLinea.Cantidad"
+                               class="form-control" type="number" min="1" max="10" required />
+                        @Html.ValidationMessage("Cantidad", "", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-md-3 d-grid pt-md-4">
+                        <button type="submit" class="btn btn-pideya mt-md-2">Agregar línea</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

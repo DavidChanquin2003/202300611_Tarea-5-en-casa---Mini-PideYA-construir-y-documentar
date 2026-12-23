@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 710" width="1320" height="710" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Pure white background -->
+  <rect width="1320" height="710" fill="#ffffff"/>
+
+  <!-- ==================== NODE 1: CLIENT DEVICE (3D UML CUBE) ==================== -->
+  <!-- 3D Top face -->
+  <polygon points="48,166 72,142 342,142 318,166" fill="#f1f5f9" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- 3D Right face -->
+  <polygon points="318,166 342,142 342,402 318,426" fill="#e2e8f0" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Front face -->
+  <rect x="48" y="166" width="270" height="260" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+
+  <text x="183" y="194" text-anchor="middle" fill="#475569" font-size="11.5" font-style="italic">«device»</text>
+  <text x="183" y="215" text-anchor="middle" fill="#111827" font-size="15" font-weight="700">Celular o laptop</text>
+  <text x="183" y="233" text-anchor="middle" fill="#64748b" font-size="11">(Estudiante universitario)</text>
+
+  <!-- Execution Environment inside client -->
+  <rect x="68" y="254" width="230" height="150" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+  <text x="183" y="276" text-anchor="middle" fill="#475569" font-size="10.8" font-style="italic">«executionEnvironment»</text>
+  <text x="183" y="296" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">Navegador Web</text>
+  <line x1="82" y1="308" x2="284" y2="308" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="82" y="330" fill="#334155" font-size="11.2">• HTML5 / Bootstrap 5 / CSS</text>
+  <text x="82" y="350" fill="#334155" font-size="11.2">• jQuery Validate (cliente)</text>
+  <text x="82" y="370" fill="#334155" font-size="11.2">• Cookie PideYa.Auth (carné)</text>
+  <text x="82" y="390" fill="#334155" font-size="11.2">• Formularios POST + PRG</text>
+
+  <!-- ==================== NODE 2: APP SERVER / CONTAINER (3D UML CUBE) ==================== -->
+  <!-- 3D Top face -->
+  <polygon points="445,74 473,46 898,46 870,74" fill="#f1f5f9" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- 3D Right face -->
+  <polygon points="870,74 898,46 898,466 870,494" fill="#e2e8f0" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Front face -->
+  <rect x="445" y="74" width="425" height="420" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+
+  <text x="657" y="100" text-anchor="middle" fill="#475569" font-size="11.5" font-style="italic">«node»</text>
+  <text x="657" y="121" text-anchor="middle" fill="#111827" font-size="15.5" font-weight="700">Host Local / Contenedor Docker (Linux)</text>
+  <text x="657" y="139" text-anchor="middle" fill="#64748b" font-size="10.8">dotnet run (Desarrollo) · mcr.microsoft.com/dotnet/aspnet:10.0</text>
+
+  <!-- Execution Environment -->
+  <rect x="466" y="154" width="383" height="320" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+  <text x="657" y="175" text-anchor="middle" fill="#475569" font-size="11" font-style="italic">«executionEnvironment»</text>
+  <text x="657" y="194" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">ASP.NET Core 10 Runtime (Kestrel)</text>
+
+  <!-- Artifact 1: Web + 3 DLLs -->
+  <rect x="486" y="210" width="343" height="86" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="500" y="229" fill="#475569" font-size="10.5" font-style="italic">«artifact»</text>
+  <text x="500" y="247" fill="#111827" font-size="12.5" font-weight="700">PideYa.Web.dll + 3 ensamblados de capa</text>
+  <text x="500" y="266" fill="#334155" font-size="11">PideYa.Application.dll · PideYa.Domain.dll</text>
+  <text x="500" y="283" fill="#334155" font-size="11">PideYa.Infrastructure.dll (con Migrations y Seed)</text>
+
+  <!-- Artifact 2: appsettings.json -->
+  <rect x="486" y="310" width="343" height="68" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="500" y="329" fill="#475569" font-size="10.5" font-style="italic">«artifact»</text>
+  <text x="500" y="347" fill="#111827" font-size="12.5" font-weight="700">appsettings.json</text>
+  <text x="500" y="366" fill="#334155" font-size="11">ConnectionStrings:PideYa = "Data Source=pideya.db"</text>
+
+  <!-- Artifact 3: wwwroot -->
+  <rect x="486" y="392" width="343" height="68" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+  <text x="500" y="411" fill="#475569" font-size="10.5" font-style="italic">«artifact»</text>
+  <text x="500" y="429" fill="#111827" font-size="12.5" font-weight="700">wwwroot/</text>
+  <text x="500" y="448" fill="#334155" font-size="11">css/site.css · js/site.js · lib/bootstrap · jquery-validation</text>
+
+  <!-- ==================== NODE 3: SQLITE STORAGE (3D UML CUBE) ==================== -->
+  <!-- 3D Top face -->
+  <polygon points="1010,154 1034,130 1278,130 1254,154" fill="#f1f5f9" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- 3D Right face -->
+  <polygon points="1254,154 1278,130 1278,378 1254,402" fill="#e2e8f0" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Front face -->
+  <rect x="1010" y="154" width="244" height="248" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+
+  <text x="1132" y="182" text-anchor="middle" fill="#475569" font-size="11.5" font-style="italic">«node»</text>
+  <text x="1132" y="202" text-anchor="middle" fill="#111827" font-size="14.5" font-weight="700">Sistema de Archivos</text>
+  <text x="1132" y="220" text-anchor="middle" fill="#64748b" font-size="11">(Disco local / Volumen Docker)</text>
+
+  <!-- Artifact: pideya.db -->
+  <rect x="1028" y="242" width="208" height="142" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+  <text x="1132" y="263" text-anchor="middle" fill="#475569" font-size="10.8" font-style="italic">«artifact»</text>
+  <text x="1132" y="283" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="700">pideya.db (SQLite)</text>
+  <line x1="1042" y1="295" x2="1222" y2="295" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1042" y="316" fill="#334155" font-size="11.2">• Tabla Productos</text>
+  <text x="1042" y="335" fill="#334155" font-size="11.2">• Tabla Pedidos</text>
+  <text x="1042" y="354" fill="#334155" font-size="11.2">• Tabla LineasPedido</text>
+  <text x="1042" y="373" fill="#334155" font-size="10.8">• __EFMigrationsHistory</text>
+
+  <!-- ==================== COMMUNICATION LINKS ==================== -->
+
+  <!-- Client <-> App Server -->
+  <line x1="342" y1="286" x2="445" y2="286" stroke="#111827" stroke-width="1.8"/>
+  <text x="393" y="274" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">«HTTPS»</text>
+  <text x="393" y="304" text-anchor="middle" fill="#475569" font-size="10">GET / POST</text>
+
+  <!-- App Server <-> SQLite Storage -->
+  <line x1="898" y1="286" x2="1010" y2="286" stroke="#111827" stroke-width="1.8"/>
+  <text x="954" y="274" text-anchor="middle" fill="#111827" font-size="10.8" font-weight="700">«EF Core 10»</text>
+  <text x="954" y="304" text-anchor="middle" fill="#475569" font-size="10">SQLite I/O</text>
+
+  <!-- ==================== ENVIRONMENTS / HOST-TARGET BOX ==================== -->
+  <rect x="48" y="534" width="1230" height="148" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="70" y="560" fill="#111827" font-size="12.8" font-weight="700">Entornos de ejecución (desarrollo host-target · ASPNETCORE_ENVIRONMENT):</text>
+
+  <!-- Dev card -->
+  <rect x="70" y="574" width="375" height="90" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="86" y="596" fill="#111827" font-size="11.8" font-weight="700">1. Desarrollo (Laptop Windows / macOS / Linux)</text>
+  <text x="86" y="616" fill="#334155" font-size="11">• dotnet run --project src/PideYa.Web</text>
+  <text x="86" y="634" fill="#334155" font-size="11">• SQLite local (pideya.db) + migración automática</text>
+  <text x="86" y="652" fill="#334155" font-size="11">• appsettings.Development.json</text>
+
+  <!-- Container card -->
+  <rect x="475" y="574" width="375" height="90" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="491" y="596" fill="#111827" font-size="11.8" font-weight="700">2. Contenedor (Dockerfile multi-etapa incluido)</text>
+  <text x="491" y="616" fill="#334155" font-size="11">• Build: mcr.microsoft.com/dotnet/sdk:10.0</text>
+  <text x="491" y="634" fill="#334155" font-size="11">• Runtime: mcr.microsoft.com/dotnet/aspnet:10.0</text>
+  <text x="491" y="652" fill="#334155" font-size="11">• ENTRYPOINT ["dotnet", "PideYa.Web.dll"]</text>
+
+  <!-- Prod card -->
+  <rect x="880" y="574" width="375" height="90" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="896" y="596" fill="#111827" font-size="11.8" font-weight="700">3. Evolución a Producción (Nube)</text>
+  <text x="896" y="616" fill="#334155" font-size="11">• Azure App Service (Linux) ejecutando el contenedor</text>
+  <text x="896" y="634" fill="#334155" font-size="11">• Cadena de conexión por variable de entorno</text>
+  <text x="896" y="652" fill="#334155" font-size="11">• SQLite en volumen o migración a Azure SQL</text>
+</svg>

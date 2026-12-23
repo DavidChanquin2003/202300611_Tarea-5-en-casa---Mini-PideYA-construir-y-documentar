@@ -1,0 +1,39 @@
+@model List<ProductoItemVm>
+@{
+    ViewData["Title"] = "Menú del día";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="mb-1">Menú del día</h1>
+        <p class="text-muted mb-0">Productos activos disponibles hoy en cafetería.</p>
+    </div>
+    <a asp-controller="Pedidos" asp-action="Crear" class="btn btn-pideya">Armar nuevo pedido</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Por el momento no hay productos activos en el menú.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 pideya-card">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title mb-2">@p.Nombre</h5>
+                            <p class="fs-4 fw-bold text-pideya mb-3">@p.Precio.ToString("C")</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Detalle" asp-route-id="@p.Id" class="btn btn-outline-secondary btn-sm">Ver</a>
+                            <a asp-controller="Pedidos" asp-action="Crear" asp-route-productoId="@p.Id" class="btn btn-pideya btn-sm flex-grow-1">Pedir ahora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

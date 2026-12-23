@@ -1,0 +1,53 @@
+:root {
+  --pideya-primary: #8c1d40;
+  --pideya-primary-dark: #6e1532;
+  --pideya-accent: #f3b233;
+  --pideya-bg: #faf8f5;
+}
+
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--pideya-bg);
+  margin-bottom: 60px;
+}
+
+.pideya-nav {
+  background-color: var(--pideya-primary);
+}
+
+.text-pideya {
+  color: var(--pideya-primary);
+}
+
+.btn-pideya {
+  background-color: var(--pideya-primary);
+  border-color: var(--pideya-primary);
+  color: #fff;
+}
+
+.btn-pideya:hover {
+  background-color: var(--pideya-primary-dark);
+  border-color: var(--pideya-primary-dark);
+  color: #fff;
+}
+
+.pideya-card {
+  border-radius: 0.75rem;
+}
+
+.pedido-listo {
+  border-left: 5px solid #198754 !important;
+  background-color: #f3fbf6;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: #fff;
+}

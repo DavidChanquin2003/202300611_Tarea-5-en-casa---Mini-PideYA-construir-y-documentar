@@ -1,0 +1,47 @@
+@model IngresarVm
+@{
+    ViewData["Title"] = "Ingresar con carné";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 pideya-card">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-1">Ingresar a PideYa</h1>
+                <p class="text-muted mb-4">
+                    Identifícate con tu carné estudiantil para armar pedidos y consultar tus pedidos de hoy.
+                </p>
+
+                <form asp-action="Ingresar" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Carne" class="form-label fw-semibold"></label>
+                        <input asp-for="Carne" class="form-control" placeholder="Ej. 202300123" autocomplete="username" />
+                        <span asp-validation-for="Carne" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-pideya w-100">Entrar</button>
+                </form>
+
+                <hr class="my-4" />
+                <p class="small text-muted mb-2">Carnés de prueba rápidos:</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            onclick="document.getElementById('Carne').value='202300123'">
+                        202300123 (con pedidos hoy)
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            onclick="document.getElementById('Carne').value='202400999'">
+                        202400999 (sin pedidos hoy)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

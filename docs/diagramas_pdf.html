@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mini PideYa — Diagramas UML</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 12mm 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #111827;
+      background: #ffffff;
+    }
+    .page {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 182mm;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    /* Sober academic cover */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 182mm;
+      border-top: 3px solid #111827;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 24px 4px 16px 4px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .cover h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 12px 0 6px 0;
+      color: #111827;
+      letter-spacing: -0.3px;
+    }
+    .cover .subtitle {
+      font-size: 15px;
+      color: #475569;
+      margin: 0 0 24px 0;
+      line-height: 1.45;
+    }
+    .rule {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 18px 0;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .summary-item h3 {
+      margin: 0 0 6px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #111827;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+    .summary-item p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+    .toc-table th {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #334155;
+      border-top: 1.5px solid #111827;
+      border-bottom: 1px solid #111827;
+      background: #f8fafc;
+    }
+    .toc-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #1f2937;
+      vertical-align: top;
+    }
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      padding-top: 12px;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      color: #111827;
+    }
+    /* Diagram pages */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid #111827;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .page-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .page-header span {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .diagram-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      background: #ffffff;
+    }
+    .diagram-box img {
+      max-width: 100%;
+      max-height: 156mm;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .caption {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 10.5px;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <!-- PORTADA -->
+  <section class="page">
+    <div class="cover">
+      <div>
+        <div class="eyebrow">AYD1 · Unidad 6 · Tarea 5</div>
+        <h1>Mini PideYa — Diagramas UML</h1>
+        <p class="subtitle">Documentación de arquitectura correspondiente a la solución <code>PideYa.slnx</code> en ASP.NET Core MVC (.NET 10) y Entity Framework Core con SQLite.</p>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <h3>Alcance funcional</h3>
+            <p><strong>HU-01 (Armar pedido):</strong> formulario validado en cliente y servidor, protección anti-overposting con ViewModels y patrón PRG.<br/>
+            <strong>HU-05 (Mis pedidos):</strong> pedidos del día filtrados por carné autenticado, ordenados por fecha y aviso <em>¡Pasa a recoger!</em>.</p>
+          </div>
+          <div class="summary-item">
+            <h3>Estructura de la solución</h3>
+            <p>Solución <code>PideYa.slnx</code> en 4 proyectos: <code>PideYa.Web</code>, <code>PideYa.Application</code>, <code>PideYa.Domain</code> y <code>PideYa.Infrastructure</code>, con inyección de dependencias <code>Scoped</code>.</p>
+          </div>
+          <div class="summary-item">
+            <h3>Persistencia y despliegue</h3>
+            <p>EF Core 10 con proveedor SQLite (<code>pideya.db</code>), mapeo Fluent API en <code>PideYaDb</code>, migración <code>Inicial</code> y <code>Dockerfile</code> multi-etapa para .NET 10.</p>
+          </div>
+        </div>
+
+        <table class="toc-table">
+          <thead>
+            <tr>
+              <th style="width: 9%;">Página</th>
+              <th style="width: 27%;">Diagrama</th>
+              <th style="width: 64%;">Correspondencia con el código</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Diagrama de Clases MVC</td>
+              <td>Estereotipos <code>«view»</code>, <code>«controller»</code>, <code>«viewmodel»</code>, <code>«interface»</code>, <code>«service»</code>, <code>«entity»</code>, <code>«repository»</code> y <code>«dbcontext»</code> reflejando las clases y operaciones de HU-01 y HU-05.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Diagrama de Componentes</td>
+              <td>Los 4 componentes de <code>PideYa.slnx</code>, interfaces provistas/requeridas y mapeo directo con las etiquetas <code>&lt;ProjectReference&gt;</code> de cada <code>.csproj</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Diagrama de Despliegue</td>
+              <td>Nodos cliente, servidor ASP.NET Core 10 (host local / contenedor Docker) y almacenamiento SQLite (<code>pideya.db</code>), junto con sus artefactos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cover-footer">
+        <span>Sistema: Mini PideYa — Cafetería Universitaria</span>
+        <span>C# · ASP.NET Core MVC · Razor · EF Core 10 · SQLite</span>
+        <span>Diciembre 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGRAMA 1: CLASES MVC -->
+  <section class="page">
+    <div class="page-header">
+      <h2>1. Diagrama de Clases MVC — Mini PideYa</h2>
+      <span>Página 2 de 4 · Correspondencia directa con src/PideYa.*</span>
+    </div>
+    <div class="diagram-box">
+      <img src="diagramas/01_diagrama_clases_mvc.svg" alt="Diagrama de Clases MVC de Mini PideYa" />
+    </div>
+    <div class="caption">
+      <span>Separación MVC: las reglas de negocio residen en <code>Pedido</code> (Dominio); <code>PedidosController</code> valida <code>ModelState</code>, coordina servicios y aplica PRG.</span>
+      <span>UML 2.5.1 · Estereotipos MVC</span>
+    </div>
+  </section>
+
+  <!-- DIAGRAMA 2: COMPONENTES -->
+  <section class="page">
+    <div class="page-header">
+      <h2>2. Diagrama de Componentes — Solución PideYa.slnx</h2>
+      <span>Página 3 de 4 · Referencias entre proyectos .csproj</span>
+    </div>
+    <div class="diagram-box">
+      <img src="diagramas/02_diagrama_componentes.svg" alt="Diagrama de Componentes de Mini PideYa" />
+    </div>
+    <div class="caption">
+      <span>Inversión de dependencias: <code>PideYa.Application</code> define las interfaces de repositorio y <code>PideYa.Infrastructure</code> las implementa con EF Core y SQLite.</span>
+      <span>UML 2.5.1 · Interfaces provistas/requeridas</span>
+    </div>
+  </section>
+
+  <!-- DIAGRAMA 3: DESPLIEGUE -->
+  <section class="page">
+    <div class="page-header">
+      <h2>3. Diagrama de Despliegue — Mini PideYa</h2>
+      <span>Página 4 de 4 · Nodos, entornos de ejecución y artefactos</span>
+    </div>
+    <div class="diagram-box">
+      <img src="diagramas/03_diagrama_despliegue.svg" alt="Diagrama de Despliegue de Mini PideYa" />
+    </div>
+    <div class="caption">
+      <span>Un mismo artefacto publicado (<code>PideYa.Web.dll</code> + 3 DLL de capa) se ejecuta localmente con <code>dotnet run</code> o dentro del contenedor Linux definido en <code>Dockerfile</code>.</span>
+      <span>UML 2.5.1 · Nodos y artefactos</span>
+    </div>
+  </section>
+</body>
+</html>

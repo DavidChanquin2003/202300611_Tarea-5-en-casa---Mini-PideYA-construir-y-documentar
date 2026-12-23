@@ -1,0 +1,56 @@
+@model List<MisPedidosItemVm>
+@{
+    ViewData["Title"] = "Mis pedidos de hoy";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="mb-1">Mis pedidos de hoy</h1>
+        <p class="text-muted mb-0">
+            Carné @User.Identity?.Name · Ordenados del más reciente al más antiguo.
+        </p>
+    </div>
+    <a asp-action="Crear" class="btn btn-pideya">Armar nuevo pedido</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card shadow-sm border-0 pideya-card text-center p-5">
+        <p class="fs-5 mb-2">Aún no tienes pedidos hoy.</p>
+        <p class="text-muted mb-4">Explora el menú del día y arma tu primer pedido en segundos.</p>
+        <div>
+            <a asp-action="Crear" class="btn btn-pideya">Armar mi primer pedido</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var p in Model)
+        {
+            <div class="card shadow-sm border-0 pideya-card @(p.PuedeRecoger ? "pedido-listo" : "")">
+                <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <b class="fs-5">#@p.PedidoId</b>
+                            <span class="badge @(p.PuedeRecoger ? "bg-success" : "bg-secondary")">@p.Estado</span>
+                            @if (p.PuedeRecoger)
+                            {
+                                <strong class="text-success">¡Pasa a recoger!</strong>
+                            }
+                        </div>
+                        <small class="text-muted">
+                            Hora: @p.Fecha.ToString("HH:mm") · @p.CantidadArticulos artículo(s)
+                        </small>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="fs-5 fw-bold text-pideya">@p.Total.ToString("C")</span>
+                        <a asp-action="Detalle" asp-route-id="@p.PedidoId" class="btn btn-outline-secondary btn-sm">
+                            Ver detalle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
